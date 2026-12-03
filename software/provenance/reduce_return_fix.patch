@@ -1,0 +1,11 @@
+--- a/reduce_src/reduce.cpp
++++ b/reduce_src/reduce.cpp
+@@ -235,7 +235,7 @@
+ 	 for (std::list< std::list<MoverPtr> >::iterator cc = cc_list.begin(); cc != cc_list.end(); ++cc) {
+ 		//cerr << "start2" << endl;
+     int nscnt = xyz.orientClique(*cc, ExhaustiveLimit);
+-		if (nscnt > 0) { Tally._num_adj += nscnt; }
++		if (nscnt >= 0) { Tally._num_adj += nscnt; }
+ 	  else { // failed to initialize or too many permutations, make note
+ 	    ret = ABANDONED_RC;
+ 	  }

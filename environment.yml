@@ -1,0 +1,10 @@
+# Linux 或 WSL2 Ubuntu。激活此环境后运行 bash software/install_lightdock.sh。
+name: ampdock-lightdock-094
+channels:
+  - conda-forge
+  - nodefaults
+dependencies:
+  - python=3.10
+  - "pip<26"
+  - "setuptools<81"
+  - wheel

@@ -1,0 +1,51 @@
+! Fe-S cluster topologies FES/F3S/SF4, AMPDock haddock_cofactor_v1 (CNS ! comments only)
+
+set echo=false end
+
+residue FES
+  group
+    ATOM FE1 TYPE=FS CHARge= 0.8700 end
+    ATOM FE2 TYPE=FS CHARge= 0.8700 end
+    ATOM S1  TYPE=SF CHARge=-0.4350 end
+    ATOM S2  TYPE=SF CHARge=-0.4350 end
+  BOND FE1 S1   BOND S1 FE2
+  BOND FE1 S2   BOND S2 FE2
+end
+
+residue F3S
+  group
+    ATOM FE1 TYPE=FS CHARge= 0.8700 end
+    ATOM FE3 TYPE=FS CHARge= 0.8700 end
+    ATOM FE4 TYPE=FS CHARge= 0.8700 end
+    ATOM S1  TYPE=SF CHARge=-0.6525 end
+    ATOM S2  TYPE=SF CHARge=-0.6525 end
+    ATOM S3  TYPE=SF CHARge=-0.6525 end
+    ATOM S4  TYPE=SF CHARge=-0.6525 end
+  BOND FE1 S1   BOND S1 FE3   ! connectivity derived from actual coordinates
+  BOND FE1 S2   BOND S2 FE4   ! (Fe-umuS < 2.5 A cutoff, 1KF6-derived PROVISIONAL pdb)
+  BOND FE1 S3   BOND S3 FE3
+  BOND FE3 S4   BOND S4 FE4
+  BOND FE4 S3
+end
+
+residue SF4
+  group
+    ATOM FE1 TYPE=FS CHARge= 0.8700 end
+    ATOM FE2 TYPE=FS CHARge= 0.8700 end
+    ATOM FE3 TYPE=FS CHARge= 0.8700 end
+    ATOM FE4 TYPE=FS CHARge= 0.8700 end
+    ATOM S1  TYPE=SF CHARge=-0.8700 end
+    ATOM S2  TYPE=SF CHARge=-0.8700 end
+    ATOM S3  TYPE=SF CHARge=-0.8700 end
+    ATOM S4  TYPE=SF CHARge=-0.8700 end
+  BOND FE1 S2   BOND S2 FE3   ! cubane from coordinates: each Fe 3x umuS, each umuS 3x Fe
+  BOND FE1 S3   BOND S3 FE4
+  BOND FE1 S4   BOND S4 FE2
+  BOND FE2 S1   BOND S1 FE3
+  BOND FE2 S3
+  BOND FE3 S4
+  BOND FE4 S1
+  BOND FE4 S2
+end
+
+set echo=true end

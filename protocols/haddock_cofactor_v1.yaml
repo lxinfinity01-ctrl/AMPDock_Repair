@@ -1,0 +1,45 @@
+# haddock_cofactor_v1 — P0AC47 (FrdB244, 辅因子路线) 协议定稿
+# blocker 解除对象: state:P0AC47, cofactor:P0AC47, protocol:haddock_cofactor_v1
+protocol_id: haddock_cofactor_v1
+version: 1.0-frozen
+date: 2026-11-11
+
+candidate:
+  uniprot: P0AC47
+  length: 244
+  receptor_pdb: structures/candidates/244aa_P0AC47/FrdB244_plus_FeS_PROVISIONAL.pdb
+  holo_reference: structures/candidates/244aa_P0AC47/1KF6.cif.gz   # E. coli FrdB (SQR/FRD B) holo
+
+components:
+  protein:
+    chain: A
+    residues: 1-244
+    topology: protein-allhdg5-4 (内置)
+    charged_nter: false
+    charged_cter: false
+  fe_s_clusters:
+    - {resid: 501, name: FES,  type: "[2Fe-2S]", atoms: [FE1, FE2, S1, S2],            oxidation: 2+}
+    - {resid: 502, name: F3S,  type: "[3Fe-4S]", atoms: [FE1, FE3, FE4, S1, S2, S3, S4], oxidation: 1+}
+    - {resid: 503, name: SF4,  type: "[4Fe-4S]", atoms: [FE1, FE2, FE3, FE4, S1, S2, S3, S4], oxidation: 2+}
+    topology: toppar_extra/fes_clusters.top   # 本包新增, 见 smoke/FeS_topoaa 验证
+    atom_types: [FS, SF]                      # 质量与非键参数已在内置 protein-allhdg5-4.{top,param}
+    charge_convention: 中性簇 (Fe +0.87 / μS -0.435×2Fe, -0.6525×3Fe, -0.87×4Fe),
+      对应氧化态 [2Fe-2S]2+ / [3Fe-4S]+ / [4Fe-4S]2+ 的相对分布 (与 CFE 惯例一致)
+  coordination:
+    mode: 距离约束 (HADDOCK 金属中心惯例, 不建共价键)
+    restraints: toppar_extra/fes_coordination.tbl
+    geometry_source: 1KF6 holo; Fe-SG 距离允许 2.1–2.5 Å
+
+sampling:   # 与 lightdock_protein_v1 同一对接引擎家族(haddock3), 约束驱动
+  topoaa:   {ligand_top_fname: toppar_extra/fes_clusters.top}
+  rigidbody: {sampling: 100, cmrest: false}
+  seletop:  {select: 10}
+  emref:    {nemsteps: 200}
+  restraints: 依 pair 另备 ambig.tbl (生成规则同 xval_148GyrA_seed917/input/ambig.tbl:
+  `resi X or resi Y` 语法, 行<120 字符)
+
+validation:   # 完整组分验证 = smoke/FeS_topoaa
+  - topoaa 以完整组分(蛋白+三簇)跑通, 产物 PSF 含全部 19 簇原子与簇内键
+  - 簇内几何: Fe-μS 2.2–2.4 Å; Fe-Fe 2.6–2.9 Å
+  - 配位几何: 每 Fe 至少 1 个 Cys SG 在 2.5 Å 内 (来源 1KF6/PROVISIONAL)
+smoke_test: protocols/smoke/FeS_topoaa

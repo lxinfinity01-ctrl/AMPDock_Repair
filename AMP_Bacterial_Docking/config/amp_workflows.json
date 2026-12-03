@@ -1,0 +1,8 @@
+{
+  "length_classes": {
+    "minimum": 2,
+    "short_max": 30,
+    "medium_max": 100
+  },
+  "schema_version": 1
+}

@@ -1,0 +1,27 @@
+# lightdock_membrane_v1 — 膜蛋白 LightDock 路线定稿
+# blocker 解除对象: protocol:lightdock_membrane_v1, state:MexB/BamA/YejM
+protocol_id: lightdock_membrane_v1
+version: 1.0-frozen
+date: 2026-11-11
+
+components:
+  receptor:
+    MexB: {pdb: structures/targets/MexB/MexB_full_trimer_repaired.pdb, state: membrane_trimer}
+    BamA: {pdb: structures/targets/BamA/Q9HXY4_original_AF.pdb, state: REQUIRES_NEW_MODEL}   # 见 geometry:BamA 记录
+    YejM: {pdb: structures/targets/YejM/Q9I533_full642_AF.pdb, state: REQUIRES_MEMBRANE_REVIEW}
+  ligand: candidates/*(与 lightdock_protein_v1 同一 noxt/noh/now 规则)
+  membrane:
+    normal: z 轴; 边界由 OPM 参考(2V50_OPM.pdb / 21FO.cif)给出
+    occupancy_check: 采样前后均需验证候选可及区域与膜/伙伴占据(MexA 6IOL, OprM)
+
+sampling:   # 引擎与 lightdock_protein_v1 相同, 不改普通蛋白入口
+  seed: 917
+  glowworms: 200
+  steps: 100
+  scoring: fastdfire
+  swarm_guidance: 界面位点引导(records/site_guidance/), 分批控制内存
+validation:
+  - 受体以完整组分(含膜边界注释)跑通 topoaa 冒烟 (smoke/MexB_topoaa)
+  - 可及区域: 由 repaired 三聚体口袋体积确定并写入 records/preparation/MexB
+  - 终 pose QC: probe cross-chain bo + 膜占据核查
+smoke_test: protocols/smoke/MexB_topoaa

@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AMPDock Repair · 对接工作台</title>
+  <link rel="stylesheet" href="/repair/styles.css">
+  <script type="module" src="/repair/app.js"></script>
+</head>
+<body>
+  <a href="/#archive/results">打开工作台的项目归档</a>
+  <template id="archive-template">
+  <div class="archive-content">
+    <p id="notice" class="notice" role="status" hidden></p>
+    <section id="results" class="view">
+      
+      <div class="metrics" aria-label="归档统计">
+        <div><span>共识构象</span><strong id="metric-results">—</strong></div>
+        <div><span>有预测评分</span><strong id="metric-scores">—</strong></div>
+        <div><span>登记组合</span><strong id="metric-pairs">—</strong></div>
+      </div>
+      <article class="panel">
+        <div class="toolbar">
+          <label>筛选结果<input id="result-search" type="search" placeholder="按组合或靶点筛选"></label>
+          <a class="button" href="/repair/api/download?kind=scores">下载评分 TSV</a>
+        </div>
+        <div class="table-scroll" role="region" aria-label="归档结果" tabindex="0">
+          <table>
+            <thead><tr><th>组合</th><th>种子</th><th>预测 ΔG<br><small>kcal/mol</small></th><th>预测 K<sub>D</sub><br><small>M</small></th><th>Jaccard</th><th>质控记录</th><th>构象</th></tr></thead>
+            <tbody id="result-rows"><tr><td colspan="7">正在读取归档结果…</td></tr></tbody>
+          </table>
+        </div>
+        <p class="table-note">数值来自已有计算。PRODIGY 预测评分适用于其校准范围，实验结合或抗菌活性须另行验证。</p>
+      </article>
+    </section>
+
+    <section id="pairs" class="view" hidden>
+      
+      <article class="panel">
+        <div class="toolbar">
+          <label>筛选组合<input id="pair-search" type="search" placeholder="按候选、靶点或状态筛选"></label>
+          <a class="button" href="/repair/api/download?kind=pairs">下载组合 TSV</a>
+        </div>
+        <div class="table-scroll" role="region" aria-label="组合状态" tabindex="0">
+          <table>
+            <thead><tr><th>组合编号</th><th>候选</th><th>靶点</th><th>准备</th><th>准入</th><th>执行</th><th>结案</th></tr></thead>
+            <tbody id="pair-rows"><tr><td colspan="7">正在读取组合…</td></tr></tbody>
+          </table>
+        </div>
+      </article>
+    </section>
+
+    <section id="tasks" class="view" hidden>
+      
+      <article class="panel">
+        <div class="toolbar">
+          <label>筛选条目<input id="task-search" type="search" placeholder="按编号、蛋白或物种筛选"></label>
+          <a class="button" href="/repair/api/download?kind=tasks">下载清单 TSV</a>
+        </div>
+        <div class="table-scroll" role="region" aria-label="批量清单" tabindex="0">
+          <table>
+            <thead><tr><th>配对编号</th><th>AMP</th><th>蛋白</th><th>样本</th><th>链方向</th><th>物种</th></tr></thead>
+            <tbody id="task-rows"><tr><td colspan="6">正在读取清单…</td></tr></tbody>
+          </table>
+        </div>
+        <div class="pager">
+          <span id="task-page-status" role="status"></span>
+          <div><button id="previous" type="button">上一页</button> <button id="next" type="button">下一页</button></div>
+        </div>
+      </article>
+    </section>
+
+    <section id="runs" class="view" hidden>
+      
+      <div class="run-grid">
+        <article class="panel run-panel">
+          <h2>新建运行</h2>
+          <form id="start-form">
+            <label for="pair-select">候选与靶点</label>
+            <select id="pair-select" name="pair" required><option value="">正在读取组合…</option></select>
+            <p class="muted">产物目录为 <code>gui_runs</code> 目录。</p>
+            <button class="primary" id="start" type="submit" disabled>启动对接</button>
+          </form>
+        </article>
+        <article class="panel run-panel">
+          <div class="section-heading"><h2>计算环境</h2><span id="env-badge" class="status">待检查</span></div>
+          <p id="env-detail" class="muted">运行前检查 WSL 和 Repair 所需的工具。</p>
+          <button id="check" type="button">检查环境</button>
+        </article>
+      </div>
+      <article class="panel">
+        <div class="toolbar"><h2>任务记录</h2><button id="refresh" type="button">刷新</button></div>
+        <div class="table-scroll" role="region" aria-label="运行任务" tabindex="0">
+          <table>
+            <thead><tr><th>组合</th><th>提交时间</th><th>状态</th><th>操作</th></tr></thead>
+            <tbody id="run-rows"><tr><td colspan="4">正在读取任务…</td></tr></tbody>
+          </table>
+        </div>
+        <div id="run-detail" class="run-detail" hidden aria-live="polite"></div>
+      </article>
+    </section>
+  </div>
+
+  <dialog id="pose-dialog" aria-labelledby="pose-title">
+    <div class="dialog-top">
+      <div><h2 id="pose-title"></h2><p id="pose-info" class="muted"></p></div>
+      <form method="dialog"><button aria-label="关闭构象详情">关闭</button></form>
+    </div>
+    <div class="viewer"><canvas id="pose-canvas" aria-label="复合物骨架预览" tabindex="0"></canvas></div>
+    <p id="viewer-note" class="muted">拖动或用方向键旋转，滚轮缩放。</p>
+    <div id="pose-files" class="file-links"></div>
+  </dialog>
+  </template>
+</body>
+</html>

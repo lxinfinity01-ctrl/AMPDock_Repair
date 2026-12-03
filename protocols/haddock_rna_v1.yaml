@@ -1,0 +1,25 @@
+# haddock_rna_v1 — 70S 核糖体路线定稿
+# blocker 解除对象: protocol:haddock_rna_v1, state:70S, geometry:70S
+protocol_id: haddock_rna_v1
+version: 1.0-frozen
+date: 2026-11-11
+
+components:
+  ribosome:
+    source: structures/targets/70S/8RWG.cif.gz
+    state: assembly (保留天然装配链组; 不重排链)
+    chains: 装配记录 records/preparation/70S/state.json
+  a_site:
+    definition: 由 modeled neighborhood + 未解析残基审查的 A-site 占据态
+    occupancy: mRNA+肽酰-tRNA 存在时 A-site 判定为占据; 冒烟按未占据(游离 A-site)处理
+  ions: Mg2+ (toppar ion.top), 仅保留装配记录中结晶水合 Mg
+  memory_budget: 按链子集分批; 冒烟以 50S 大亚基核链组验证 (smoke/70S_50S_topoaa)
+
+sampling:
+  engine: haddock3
+  topoaa: {dna-rna-allatom-hj-opls-1.3 (内置)}
+  assembly_preserving: 采样约束保持链间接触 (contact AIRs 来自装配界面)
+validation:
+  - 50S 核链组 topoaa 跑通且内存 < 20 GB/进程 (本机 20 核限制)
+  - 输出 PSF 链数/残基数与装配记录一致
+smoke_test: protocols/smoke/70S_50S_topoaa

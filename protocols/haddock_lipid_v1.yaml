@@ -1,0 +1,24 @@
+# haddock_lipid_v1 — Lipid I/II 路线定稿
+# blocker 解除对象: protocol:haddock_lipid_v1, state:Lipid I/II, geometry:Lipid I/II
+protocol_id: haddock_lipid_v1
+version: 1.0-frozen
+date: 2026-11-11
+
+components:
+  lipid_I:  {chebi: 61387, formal_charge: -4, heavy_atoms: {C: 90, O: 26, P: 2, N: 7}}
+  lipid_II: {chebi: 61388, formal_charge: -4, heavy_atoms: {C: 95, O: 28, P: 2, N: 8}}
+  molfile_source: https://www.ebi.ac.uk/chebi/backend/api/public/molfile/{id}  # 原始字节保留
+  coordinate_generation:
+    method: rdkit ETKDGv3 2D→3D, 保持手性; 构象簇选膜锚(C55 烯链)伸展代表
+    protonation: 膜态 = pH 7.3 microspecies, 两个焦磷酸基团各 -2 → 总 -4 (与 CHEBI 一致)
+  topology:
+    method: haddock3 topoaa autotoppar=true (未知分子自动建拓扑+参数)
+    archive: 生成后归档到 toppar_extra/lipid_{I,II}.{top,param} 复用 I/II
+
+sampling:
+  engine: haddock3
+  rigidbody: {sampling: 100, cmrest: false}   # 脂质柔性大, 用位置约束 AIR 锚定糖基端
+validation:
+  - autotoppar 生成拓扑, PSF 原子数 == 质子化分子原子数 (冒烟 smoke/lipid_topoaa)
+  - 键长/键角偏差 < 0.05 Å / 5° (与 molfile 图谱比对)
+smoke_test: protocols/smoke/lipid_topoaa

@@ -1,0 +1,36 @@
+platform:
+  original: Ubuntu 22.04 x86_64 under WSL2
+  python_major_minor: "3.10"
+  ubuntu_build_packages:
+    - build-essential
+    - python3-dev
+    - libxml2-dev
+    - libjson-c-dev
+    - pkg-config
+    - ca-certificates
+primary_docking:
+  name: LightDock
+  version: "0.9.4"
+  scoring: fastdfire
+  download: https://pypi.org/project/lightdock/0.9.4/
+  environment: environment.yml
+  installer: software/install_lightdock.sh
+  requirements: software/requirements-lightdock.txt
+interface_qc:
+  environment: separate_Python_3_10_environment
+  requirements: software/requirements-interface-qc.txt
+  cctbx_download: https://pypi.org/project/cctbx-base/2025.11/
+  probe_source: https://github.com/rlabduke/probe
+  probe_command: See each probe.command.json for the executable and flags
+  reduce_stable_tag: v4.15
+  reduce_source: https://github.com/rlabduke/reduce/tree/v4.15
+  reduce_source_sha256: 385f5667b8150bbb5572373e5ed06fd6e6617014e244f23467fdbee9d236041d
+  reduce_local_patch: software/provenance/reduce_return_fix.patch
+  chem_data: https://github.com/cctbx/cctbx_project/releases/download/v2025.11/chem_data-2025.11-pyhe0d8492_0.conda
+  original_environment: software/provenance/qc_requirements_original.txt
+supplementary_refinement:
+  name: HADDOCK3
+  version: "2026.10.1"
+  download: https://pypi.org/project/haddock3/2026.10.1/
+  required_for_primary_lightdock_runs: false
+  original_environment: software/provenance/haddock_requirements_original.txt

@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ampdock"
+version = "0.2.0"
+description = "Traceable AMP bacterial target registry and review-first docking planner"
+requires-python = ">=3.10"
+dependencies = []
+
+[project.scripts]
+ampdock = "ampdock.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+ampdock = ["web/static/*.html", "web/static/*.css", "web/static/*.js", "web/static/vendor/*.js", "web/static/vendor/*.txt", "web/static/vendor/*.json"]

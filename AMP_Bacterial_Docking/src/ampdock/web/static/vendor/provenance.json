@@ -1,0 +1,8 @@
+{
+  "library": "3Dmol.js",
+  "source": "https://3dmol.org/build/3Dmol-min.js",
+  "downloaded": "2026-10-22",
+  "sha256": "4ab374e1830bccec950b280fd285a430e05e91bd13c9ef0097c611c66de6cb36",
+  "license": "LICENSE-3Dmol.txt",
+  "mode": "Local-only rendering; no molecular data fetched from or submitted to external services"
+}

@@ -1,0 +1,11 @@
+# haddock_rna_cofactor_v1 — 70S + 辅因子复合路线定稿
+protocol_id: haddock_rna_cofactor_v1
+version: 1.0-frozen
+date: 2026-11-11
+inherits:
+  - haddock_rna_v1        # 70S 装配态/A-site/内存预算
+  - haddock_cofactor_v1   # 铁硫簇拓扑
+components: 70S 装配(仅蛋白链组携带 FeS 时启用) + P0AC47 三簇
+sampling: {engine: haddock3, topoaa: {ligand_top_fname: toppar_extra/fes_clusters.top}, rigidbody: {sampling: 100}}
+validation: 组分冒烟 = 70S_50S_topoaa + FeS_topoaa 皆 PASS
+smoke_test: protocols/smoke

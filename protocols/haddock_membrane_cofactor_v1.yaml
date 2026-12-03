@@ -1,0 +1,20 @@
+# haddock_membrane_cofactor_v1 — 膜蛋白 + 辅因子复合路线定稿
+# blocker 解除对象: protocol:haddock_membrane_cofactor_v1
+# 继承两条已定稿协议的组分, 无新增独立输入
+protocol_id: haddock_membrane_cofactor_v1
+version: 1.0-frozen
+date: 2026-11-11
+inherits:
+  - lightdock_membrane_v1   # 膜蛋白受体状态/膜边界/可及区域 (受体侧改用 haddock3 引擎)
+  - haddock_cofactor_v1     # FES/F3S/SF4 拓扑与配位约束
+components:
+  receptor: 膜蛋白(见 lightdock_membrane_v1.components.receptor)
+  candidate: P0AC47 + 三铁硫簇 (见 haddock_cofactor_v1.components.fe_s_clusters)
+sampling:
+  engine: haddock3
+  topoaa: {ligand_top_fname: toppar_extra/fes_clusters.top}
+  rigidbody: {sampling: 100, cmrest: false}
+  emref: {nemsteps: 200}
+validation:
+  - 组分冒烟 = FeS_topoaa + MexB_topoaa 两项皆 PASS
+smoke_test: protocols/smoke   # 组合冒烟, 由 FeS_topoaa 与 MexB_topoaa 组成

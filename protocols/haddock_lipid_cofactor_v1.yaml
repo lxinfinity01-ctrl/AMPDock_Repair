@@ -1,0 +1,11 @@
+# haddock_lipid_cofactor_v1 — Lipid I/II + 辅因子复合路线定稿
+protocol_id: haddock_lipid_cofactor_v1
+version: 1.0-frozen
+date: 2026-11-11
+inherits:
+  - haddock_lipid_v1      # 脂质拓扑 (autotoppar 归档复用)
+  - haddock_cofactor_v1   # 铁硫簇拓扑
+components: Lipid I/II (膜态 -4) + P0AC47 三簇
+sampling: {engine: haddock3, topoaa: {ligand_top_fname: toppar_extra/fes_clusters.top, autotoppar: true}, rigidbody: {sampling: 100}}
+validation: 组分冒烟 = lipid_topoaa + FeS_topoaa 皆 PASS
+smoke_test: protocols/smoke
